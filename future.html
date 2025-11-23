@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pihh’s Trello GX</title>
+<style>
+  :root {
+    --bg: #0b0b12;
+    --panel: #141421;
+    --card: #1b1b2b;
+    --accent1: #ff006e;
+    --accent2: #00f5d4;
+    --accent3: #7b2ff7;
+    --text: #e0e0ff;
+    --radius: 14px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Poppins, sans-serif;
+    background: radial-gradient(circle at top right, #1a1a27, #0b0b12);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  header {
+    background: linear-gradient(90deg, var(--accent3), var(--accent1));
+    padding: 1rem 2rem;
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px #000;
+  }
+
+  main {
+    display: flex;
+    gap: 1rem;
+    padding: 2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  main::-webkit-scrollbar {
+    display: none;
+  }
+
+  .list {
+    background: var(--panel);
+    padding: 1rem;
+    width: 260px;
+    flex-shrink: 0;
+    border-radius: var(--radius);
+    box-shadow: 0 0 20px rgba(255, 0, 110, 0.15);
+    border: 1px solid rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+
+  .list:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(0,245,212,0.2);
+  }
+
+  .list h2 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    color: var(--accent2);
+    text-shadow: 0 0 8px var(--accent2);
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    padding: .8rem;
+    font-size: .9rem;
+    cursor: pointer;
+    transition: all .25s ease;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .card:hover {
+    transform: scale(1.03);
+    background: linear-gradient(145deg, var(--card), #26263a);
+    box-shadow: 0 0 10px rgba(0,245,212,0.2);
+  }
+
+  .add-card {
+    background: transparent;
+    color: var(--accent3);
+    border: none;
+    font-weight: bold;
+    font-size: .9rem;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    padding: .5rem;
+    border-radius: var(--radius);
+    transition: .2s;
+  }
+
+  .add-card:hover {
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* Modal Overlay */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+  }
+
+  .modal.show {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal-content {
+    background: var(--panel);
+    width: 400px;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    position: relative;
+    box-shadow: 0 0 25px rgba(0,245,212,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .modal h3 {
+    margin: 0 0 .5rem;
+    color: var(--accent1);
+    text-shadow: 0 0 8px var(--accent1);
+  }
+
+  .modal textarea {
+    width: 100%;
+    height: 80px;
+    background: var(--card);
+    border: none;
+    color: var(--text);
+    border-radius: var(--radius);
+    padding: .5rem;
+    resize: none;
+  }
+
+  .close {
+    position: absolute;
+    right: 1rem;
+    top: .8rem;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--accent2);
+  }
+
+  /* Futuristic glow animation */
+  @keyframes neonGlow {
+    0%, 100% {
+      box-shadow: 0 0 10px var(--accent1), 0 0 20px var(--accent2);
+    }
+    50% {
+      box-shadow: 0 0 20px var(--accent2), 0 0 40px var(--accent3);
+    }
+  }
+
+  footer {
+    text-align: center;
+    color: #555;
+    padding: 1rem;
+    font-size: .8rem;
+  }
+</style>
+</head>
+<body>
+  <header>⚡ Pihh’s Trello GX</header>
+  <main>
+    <div class="list">
+      <h2>To Do</h2>
+      <div class="card">1.10</div>
+      <div class="card">2.3.2</div>
+      <div class="card">pags 54 a 57</div>
+      <div class="card">4.1 quantification</div>
+      <button class="add-card">+ Add a card</button>
+    </div>
+
+    <div class="list">
+      <h2>In Progress</h2>
+      <div class="card">2.2.1</div>
+      <div class="card">2.2.2</div>
+      <button class="add-card">+ Add a card</button>
+    </div>
+
+    <div class="list">
+      <h2>Done</h2>
+      <div class="card">3.3</div>
+      <button class="add-card">+ Add a card</button>
+    </div>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <div class="close" onclick="document.getElementById('modal').classList.remove('show')">&times;</div>
+      <h3>pags 54 a 57</h3>
+      <label>Description</label>
+      <textarea readonly>pags 54 a 57</textarea>
+      <h4>Checklist</h4>
+      <ul style="list-style:none;padding-left:0">
+        <li><input type="checkbox" checked> aaa</li>
+        <li><input type="checkbox" checked> bbb</li>
+      </ul>
+      <div style="text-align:right;margin-top:1rem;">
+        <button style="background:var(--accent1);border:none;color:white;padding:.5rem 1rem;border-radius:var(--radius);cursor:pointer;">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Made with ⚡ by Pihh — futuristic edition</footer>
+
+  <script>
+    // simple visual modal trigger
+    document.querySelectorAll('.card').forEach(c => {
+      c.addEventListener('click', () => {
+        document.getElementById('modal').classList.add('show');
+      });
+    });
+  </script>
+</body>
+</html>
